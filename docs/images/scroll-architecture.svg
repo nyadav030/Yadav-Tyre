@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Scroll-Driven Architecture Diagram">
+  <rect width="1100" height="300" rx="20" fill="#f6f6f7" stroke="rgba(17,17,17,0.1)"/>
+  <text x="40" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="2" fill="#e31e24">SCROLL ARCHITECTURE · STICKY SINGLE VIEWPORT</text>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="72" width="310" height="176" rx="16" fill="#ffffff" stroke="rgba(17,17,17,0.12)"/>
+  <rect x="40" y="72" width="310" height="6" rx="3" fill="#e31e24"/>
+  <text x="64" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#e31e24">PHASE A · 0.0 → 2.4 VH</text>
+  <text x="64" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#111111">Video Scrub Stage</text>
+  <text x="64" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(17,17,17,0.68)">• Full-bleed white studio stage</text>
+  <text x="64" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(17,17,17,0.68)">• scale(1.12) hides corner watermark</text>
+  <text x="64" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(17,17,17,0.68)">• currentTime driven smoothly by scroll</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 360 160 L 386 160" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="384,154 396,160 384,166" fill="#111111"/>
+
+  <!-- Stage 2 -->
+  <rect x="400" y="72" width="310" height="176" rx="16" fill="#111111"/>
+  <rect x="400" y="72" width="310" height="6" rx="3" fill="#e31e24"/>
+  <text x="424" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#ff7d81">PHASE B · DARK #111 BAND</text>
+  <text x="424" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Horizontal Services</text>
+  <text x="424" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(255,255,255,0.74)">• Left-aligned headline (zero clipping)</text>
+  <text x="424" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(255,255,255,0.74)">• 5 service cards slide horizontally</text>
+  <text x="424" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(255,255,255,0.74)">• 45% muted rest → crimson → white</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 720 160 L 746 160" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="744,154 756,160 744,166" fill="#111111"/>
+
+  <!-- Stage 3 -->
+  <rect x="760" y="72" width="300" height="176" rx="16" fill="#ffffff" stroke="rgba(17,17,17,0.12)"/>
+  <rect x="760" y="72" width="300" height="6" rx="3" fill="#111111"/>
+  <text x="784" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111111">SECTION · #TYRE-FINDER</text>
+  <text x="784" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#111111">MRF Tyre Finder</text>
+  <text x="784" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(17,17,17,0.68)">• 10 vehicle category sliding pills</text>
+  <text x="784" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(17,17,17,0.68)">• Brand → Model → OEM/Broader</text>
+  <text x="784" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="rgba(17,17,17,0.68)">• Pre-filled booking modal trigger</text>
+</svg>
