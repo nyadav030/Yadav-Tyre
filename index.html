@@ -2244,7 +2244,12 @@
 
       // ---- Video Source & Scrubbing ----
       function assignClipSource() {
-        var desired = window.innerWidth <= 900 ? 'assets/clip-2.mp4' : 'assets/clip-1.mp4';
+        var isSmall = window.innerWidth <= 900;
+        var desired = isSmall ? 'assets/clip-2.mp4' : 'assets/clip-1.mp4';
+        var desiredPoster = isSmall ? 'assets/still-2.webp' : 'assets/still-1.webp';
+        if (video.getAttribute('poster') !== desiredPoster) {
+          video.setAttribute('poster', desiredPoster);
+        }
         if (video.getAttribute('src') !== desired) {
           video.setAttribute('src', desired);
           video.load();
