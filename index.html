@@ -150,8 +150,8 @@
       position: sticky;
       top: 0;
       width: 100%;
-      height: 100vh;
-      height: 100lvh;
+      height: 100svh;
+      height: 100dvh;
       overflow: hidden;
       background: linear-gradient(
         to bottom,
@@ -927,12 +927,49 @@
     }
 
     /* Step 1 — Horizontal Pill Bar with Sliding Active Crimson Indicator */
+    /* Category bar wrapper with subtle right-edge swipe fade hint */
+    .cat-bar-wrap {
+      position: relative;
+      margin: 0 -4px 26px;
+    }
+
+    .cat-bar-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 44px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.96) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
     .cat-bar-scroll {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
       scrollbar-width: none;
-      margin: 0 -4px 26px;
-      padding: 4px;
+      padding: 4px 36px 4px 4px;
+    }
+
+    .cat-pill {
+      position: relative;
+      z-index: 1;
+      scroll-snap-align: start;
+      border: 0;
+      background: transparent;
+      color: rgba(17, 17, 17, 0.72);
+      font-family: 'Archivo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 10px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: color 0.2s ease;
     }
 
     .cat-bar-scroll::-webkit-scrollbar {
@@ -1478,18 +1515,123 @@
       }
     }
 
+    /* Locked summary box inside Tyre-Only Inquiry modal */
+    .tyre-lock-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .tyre-lock-card strong {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .tyre-lock-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.45;
+    }
+
+    .tyre-lock-meta span {
+      color: #ff7d81;
+      font-weight: 600;
+    }
+
+    .modal-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .wa-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(37, 211, 102, 0.14);
+      color: #86efac;
+      font-family: 'Archivo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .wa-btn:hover {
+      background: rgba(37, 211, 102, 0.24);
+      border-color: rgba(134, 239, 172, 0.5);
+    }
+
     /* Mobile / Portrait Overrides */
     @media (max-width: 767px), (orientation: portrait) {
-      .nav-call { display: none; }
-      .nav { padding: 14px 16px; }
-      .hero-lockup { left: 16px; right: 16px; top: 72px; max-width: none; }
+      .nav {
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom-color: rgba(17, 17, 17, 0.06);
+      }
+      .nav-brand { font-size: 19px; }
+      .nav-call, .nav-pill { display: none; }
+      .nav-link#menuBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(17, 17, 17, 0.16);
+        background: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      /* Strong light-to-transparent vertical wash scrim for AAA mobile hero text contrast */
+      .hero-scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.97) 0%,
+          rgba(255, 255, 255, 0.93) 44%,
+          rgba(255, 255, 255, 0.72) 70%,
+          rgba(255, 255, 255, 0.22) 100%
+        );
+      }
+
+      .hero-lockup {
+        left: 16px;
+        right: 16px;
+        top: 72px;
+        max-width: none;
+      }
       .hero-title { font-size: clamp(32px, 10vw, 44px); }
-      .hero-sub { font-size: 12.5px; max-width: 310px; }
-      .hero-actions { margin-top: 12px; gap: 10px; }
-      .hero-cta-primary { min-height: 40px; padding: 0 18px; font-size: 10.5px; }
-      .hero-chips { left: 16px; right: 16px; top: calc(var(--edge-px) - 34px); gap: 6px; }
-      .hero-chip { font-size: 9px; padding: 4px 9px; }
-      .giant-letters { font-size: calc(180 * var(--u)); }
+      .hero-sub { font-size: 13px; max-width: 320px; color: rgba(17, 17, 17, 0.86); font-weight: 500; }
+      .hero-actions { margin-top: 12px; gap: 12px; }
+      .hero-cta-primary { min-height: 42px; padding: 0 20px; font-size: 10.5px; }
+      .hero-cta-secondary { color: #111111; font-weight: 700; border-bottom-color: rgba(17, 17, 17, 0.55); }
+      .hero-chips { left: 16px; right: 16px; top: calc(var(--edge-px) - 38px); gap: 6px; }
+      .hero-chip { font-size: 9px; padding: 4px 9px; background: rgba(255, 255, 255, 0.94); }
+      .giant-letters { font-size: calc(170 * var(--u)); }
       .readout { left: 16px; top: 64px; font-size: 11px; }
       .scroll-cue { display: none; }
 
@@ -1509,6 +1651,20 @@
       .card { width: calc(248 * var(--u)); padding: 0 calc(20 * var(--u)); }
       .card-title { font-size: 24px; }
       .card-body { font-size: 12.5px; }
+
+      .modal-card {
+        padding: 22px 18px;
+        max-height: 92dvh;
+        overflow-y: auto;
+      }
+      .modal-row-2 { grid-template-columns: 1fr; }
+
+      .studio-foot-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1529,7 +1685,12 @@
         <span>Yadav Tyre</span>
       </button>
       <div class="nav-right">
-        <button type="button" class="nav-link" id="menuBtn" aria-expanded="false" aria-controls="drawer">→ Menu</button>
+        <button type="button" class="nav-link" id="menuBtn" aria-expanded="false" aria-controls="drawer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:middle;">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
         <a href="tel:+919817777561" class="nav-link nav-call">Call</a>
         <button type="button" class="nav-pill" id="bookNavBtn">Book Alignment</button>
       </div>
@@ -1684,9 +1845,11 @@
           <span class="finder-step-num">01</span>
           <span>Select Vehicle Category</span>
         </div>
-        <div class="cat-bar-scroll" id="catBarScroll" role="tablist" aria-label="Vehicle categories">
-          <div class="cat-bar" id="catBar">
-            <span class="cat-indicator" id="catIndicator" aria-hidden="true"></span>
+        <div class="cat-bar-wrap">
+          <div class="cat-bar-scroll" id="catBarScroll" role="tablist" aria-label="Vehicle categories">
+            <div class="cat-bar" id="catBar">
+              <span class="cat-indicator" id="catIndicator" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
 
@@ -1708,8 +1871,8 @@
             <label>Fitment Preference</label>
             <div class="mode-toggle" id="modeToggle" data-mode="recommended" role="group" aria-label="Fitment mode">
               <span class="mode-thumb" aria-hidden="true"></span>
-              <button type="button" class="mode-btn is-active" data-mode="recommended">Recommended Tyre</button>
-              <button type="button" class="mode-btn" data-mode="broader">Broader Tyre Size</button>
+              <button type="button" class="mode-btn is-active" data-mode="recommended">Recommended</button>
+              <button type="button" class="mode-btn" data-mode="broader">Broader Size</button>
             </div>
           </div>
           <div class="filter-field filter-col-reset">
@@ -1760,43 +1923,105 @@
     </div>
   </aside>
 
-  <!-- Booking Modal -->
+  <!-- Context-Aware Dual Inquiry Modal (Alignment-Only vs. Tyre-Only) -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
-      <button type="button" class="close-btn modal-close" id="modalClose" aria-label="Close booking form">×</button>
-      <div id="bookingFormWrap">
-        <h2 id="modalTitle">Book <span>Alignment</span></h2>
-        <p class="modal-sub">Reserve your hydraulic scissor-lift bay for 3D wheel alignment, balancing, nitrogen fill, or genuine MRF tyres.</p>
-        <form class="form-grid" id="bookingForm">
-          <div class="field">
-            <label for="bName">Your Name</label>
-            <input id="bName" type="text" required placeholder="e.g. Rajesh Yadav" />
+      <button type="button" class="close-btn modal-close" id="modalClose" aria-label="Close inquiry form">×</button>
+
+      <!-- Mode A: Alignment-Only Inquiry -->
+      <div id="alignmentFormWrap">
+        <h2 id="modalTitle">Book <span>3D Wheel Alignment</span></h2>
+        <p class="modal-sub">Reserve your hydraulic scissor-lift bay for precision alignment, balancing, or nitrogen service.</p>
+        <form class="form-grid" id="alignmentForm">
+          <div class="modal-row-2">
+            <div class="field">
+              <label for="aName">Full Name</label>
+              <input id="aName" type="text" required placeholder="e.g. Rajesh Yadav" />
+            </div>
+            <div class="field">
+              <label for="aPhone">Phone Number</label>
+              <input id="aPhone" type="tel" required placeholder="+91 98XXX XXXXX" />
+            </div>
           </div>
-          <div class="field">
-            <label for="bCar">Car Model / Reg No.</label>
-            <input id="bCar" type="text" required placeholder="e.g. Baleno · HR 36 XX 1234" />
+          <div class="modal-row-2">
+            <div class="field">
+              <label for="aCar">Vehicle Make &amp; Model</label>
+              <input id="aCar" type="text" required placeholder="e.g. Maruti Baleno" />
+            </div>
+            <div class="field">
+              <label for="aReg">Reg. Number (Optional)</label>
+              <input id="aReg" type="text" placeholder="HR 36 XX 1234" />
+            </div>
           </div>
-          <div class="field">
-            <label for="bService">Service Needed</label>
-            <select id="bService">
-              <option>3D Wheel Alignment</option>
-              <option>Digital Wheel Balancing</option>
-              <option>MRF Tyre Replacement</option>
-              <option>Nitrogen Inflation</option>
-              <option>MRF T&amp;S Inspection</option>
-            </select>
+          <div class="modal-row-2">
+            <div class="field">
+              <label for="aService">Service Type</label>
+              <select id="aService">
+                <option>3D Wheel Alignment</option>
+                <option>Wheel Balancing</option>
+                <option>Alignment + Balancing</option>
+                <option>Nitrogen Check</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aDate">Preferred Date / Slot</label>
+              <input id="aDate" type="date" />
+            </div>
           </div>
-          <div class="field">
-            <label for="bDate">Preferred Date</label>
-            <input id="bDate" type="date" />
+          <div class="modal-actions">
+            <button type="submit" class="drawer-cta">Confirm Alignment Request</button>
           </div>
-          <button type="submit" class="drawer-cta" style="margin-top:6px;">Confirm Slot Request</button>
         </form>
       </div>
+
+      <!-- Mode B: Tyre-Only Inquiry -->
+      <div id="tyreFormWrap" hidden>
+        <h2>Tyre <span>Stock &amp; Price</span></h2>
+        <p class="modal-sub">Get live bay stock, fitting slot &amp; best price for your selected MRF tyre.</p>
+        <div class="tyre-lock-card" id="tyreLockCard">
+          <strong id="tlPattern">MRF ZVTV</strong>
+          <div class="tyre-lock-meta" id="tlMeta">Passenger Cars · <span>185/65 R15</span> · 88H</div>
+        </div>
+        <form class="form-grid" id="tyreForm">
+          <div class="modal-row-2">
+            <div class="field">
+              <label for="tName">Full Name</label>
+              <input id="tName" type="text" required placeholder="e.g. Amit Kumar" />
+            </div>
+            <div class="field">
+              <label for="tPhone">Phone Number</label>
+              <input id="tPhone" type="tel" required placeholder="+91 98XXX XXXXX" />
+            </div>
+          </div>
+          <div class="modal-row-2">
+            <div class="field">
+              <label for="tQty">Quantity Needed</label>
+              <select id="tQty">
+                <option value="1">1 Tyre</option>
+                <option value="2">2 Tyres</option>
+                <option value="4" selected>4 Tyres (Full Set)</option>
+                <option value="5+">Set of 4+ / Fleet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tNote">Preferred Date / City</label>
+              <input id="tNote" type="text" placeholder="e.g. Today · Rewari" />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="drawer-cta">Check Stock &amp; Price</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Shared Confirmation State with Mode-Specific WhatsApp Message -->
       <div class="booking-ok" id="bookingOk" hidden>
-        <strong>Slot Request Received</strong>
+        <strong id="bookingOkTitle">Request Received</strong>
         <p id="bookingOkMsg"></p>
-        <button type="button" class="drawer-cta" id="bookingResetBtn">Done</button>
+        <div class="modal-actions">
+          <a id="bookingWaLink" class="wa-btn" href="https://wa.me/919817777561" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+          <button type="button" class="drawer-cta" id="bookingResetBtn">Done</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1830,11 +2055,22 @@
       var bandPill = document.getElementById('bandPill');
       var modalBackdrop = document.getElementById('modalBackdrop');
       var modalClose = document.getElementById('modalClose');
-      var bookingForm = document.getElementById('bookingForm');
-      var bookingFormWrap = document.getElementById('bookingFormWrap');
+      var alignmentFormWrap = document.getElementById('alignmentFormWrap');
+      var alignmentForm = document.getElementById('alignmentForm');
+      var tyreFormWrap = document.getElementById('tyreFormWrap');
+      var tyreForm = document.getElementById('tyreForm');
+      var tlPattern = document.getElementById('tlPattern');
+      var tlMeta = document.getElementById('tlMeta');
       var bookingOk = document.getElementById('bookingOk');
+      var bookingOkTitle = document.getElementById('bookingOkTitle');
       var bookingOkMsg = document.getElementById('bookingOkMsg');
+      var bookingWaLink = document.getElementById('bookingWaLink');
       var bookingResetBtn = document.getElementById('bookingResetBtn');
+
+      var activeTyreEnquiry = null;
+      var lastLayoutWidth = window.innerWidth;
+      var lastSeekMs = 0;
+      var isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 
       var A = 2.4;
       var B = 1.6;
@@ -1863,26 +2099,43 @@
         document.body.style.overflow = open || modalBackdrop.classList.contains('is-open') ? 'hidden' : '';
       }
 
-      function setModal(open) {
+      function setModal(open, mode) {
         modalBackdrop.classList.toggle('is-open', open);
         document.body.style.overflow = open || drawer.classList.contains('is-open') ? 'hidden' : '';
         if (open) {
-          bookingFormWrap.hidden = false;
+          var isTyre = mode === 'tyre';
+          alignmentFormWrap.hidden = isTyre;
+          tyreFormWrap.hidden = !isTyre;
           bookingOk.hidden = true;
         }
+      }
+
+      function openAlignmentModal() {
+        activeTyreEnquiry = null;
+        setDrawer(false);
+        setModal(true, 'alignment');
+      }
+
+      function openTyreModal(item, catLabel) {
+        activeTyreEnquiry = { item: item, catLabel: catLabel };
+        tlPattern.textContent = item.name;
+        tlMeta.innerHTML = escapeHtml(catLabel) + ' · ' + escapeHtml(item.brand + ' ' + item.model) + '<br/><span>' + escapeHtml(item.size) + '</span> · ' + escapeHtml(item.rating) + ' · ' + escapeHtml(item.type);
+        setDrawer(false);
+        setModal(true, 'tyre');
       }
 
       menuBtn.addEventListener('click', function () { setDrawer(!drawer.classList.contains('is-open')); });
       drawerClose.addEventListener('click', function () { setDrawer(false); });
       drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
-      bookNavBtn.addEventListener('click', function () { setDrawer(false); setModal(true); });
-      heroBookBtn.addEventListener('click', function () { setDrawer(false); setModal(true); });
+      bookNavBtn.addEventListener('click', openAlignmentModal);
+      heroBookBtn.addEventListener('click', openAlignmentModal);
       heroExploreBtn.addEventListener('click', function () { scrollToTarget('services'); });
-      drawerBookBtn.addEventListener('click', function () { setDrawer(false); setModal(true); });
+      drawerBookBtn.addEventListener('click', openAlignmentModal);
       modalClose.addEventListener('click', function () { setModal(false); });
       modalBackdrop.addEventListener('click', function (e) { if (e.target === modalBackdrop) setModal(false); });
       bookingResetBtn.addEventListener('click', function () {
-        bookingForm.reset();
+        alignmentForm.reset();
+        tyreForm.reset();
         setModal(false);
       });
 
@@ -1917,14 +2170,57 @@
         });
       });
 
-      bookingForm.addEventListener('submit', function (e) {
+      // Alignment-Only Inquiry submit
+      alignmentForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        var name = document.getElementById('bName').value.trim();
-        var car = document.getElementById('bCar').value.trim();
-        var service = document.getElementById('bService').value;
-        if (!name || !car) return;
-        bookingOkMsg.textContent = 'Thanks, ' + name + '. Your ' + service + ' request for ' + car + ' is logged. Call +91 98177 77561 for immediate bay confirmation.';
-        bookingFormWrap.hidden = true;
+        var name = document.getElementById('aName').value.trim();
+        var phone = document.getElementById('aPhone').value.trim();
+        var car = document.getElementById('aCar').value.trim();
+        var reg = document.getElementById('aReg').value.trim();
+        var service = document.getElementById('aService').value;
+        var date = document.getElementById('aDate').value;
+        if (!name || !phone || !car) return;
+
+        var msg = 'Hello Yadav Tyre! I want to book *' + service + '*.\n' +
+          'Name: ' + name + '\n' +
+          'Phone: ' + phone + '\n' +
+          'Vehicle: ' + car + (reg ? ' (' + reg + ')' : '') +
+          (date ? '\nPreferred Date: ' + date : '');
+
+        bookingWaLink.href = 'https://wa.me/919817777561?text=' + encodeURIComponent(msg);
+        bookingOkTitle.textContent = 'Alignment Slot Ready';
+        bookingOkMsg.textContent = 'Thanks, ' + name + '. Your ' + service + ' request for ' + car + ' is ready. Tap WhatsApp below for instant bay confirmation.';
+        alignmentFormWrap.hidden = true;
+        tyreFormWrap.hidden = true;
+        bookingOk.hidden = false;
+      });
+
+      // Tyre-Only Inquiry submit
+      tyreForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('tName').value.trim();
+        var phone = document.getElementById('tPhone').value.trim();
+        var qty = document.getElementById('tQty').value;
+        var note = document.getElementById('tNote').value.trim();
+        if (!name || !phone || !activeTyreEnquiry) return;
+
+        var it = activeTyreEnquiry.item;
+        var catLabel = activeTyreEnquiry.catLabel;
+        var msg = 'Hello Yadav Tyre! Please share *Stock & Price* for:\n' +
+          'Category: ' + catLabel + '\n' +
+          'Vehicle: ' + it.brand + ' ' + it.model + '\n' +
+          'MRF Pattern: ' + it.name + '\n' +
+          'Size & Spec: ' + it.size + ' (' + it.rating + ', ' + it.type + ')\n' +
+          'Quantity: ' + qty + '\n' +
+          'Name: ' + name + '\n' +
+          'Phone: ' + phone +
+          (note ? '\nNote/City: ' + note : '');
+
+        bookingWaLink.href = 'https://wa.me/919817777561?text=' + encodeURIComponent(msg);
+        bookingOkTitle.textContent = 'Tyre Enquiry Ready';
+        bookingOkMsg.textContent = 'Thanks, ' + name + '. Stock & price enquiry for ' + qty + ' × ' + it.name + ' (' + it.size + ') is ready. Tap WhatsApp below for instant quote.';
+        alignmentFormWrap.hidden = true;
+        tyreFormWrap.hidden = true;
         bookingOk.hidden = false;
       });
 
@@ -1966,13 +2262,18 @@
         }
       });
 
-      function trySeek() {
+      function trySeek(nowMs) {
         if (!clipAvailable || !video.readyState) return;
         if (video.seeking) {
           seekingPending = true;
           return;
         }
-        if (Math.abs(targetTime - curTime) > 1 / 60 || Math.abs(video.currentTime - curTime) > 1 / 60) {
+        // Throttle seeks on touch/mobile so fast thumb flings never queue overlapping seeks
+        var minInterval = (isTouchDevice || vw < 768) ? 48 : 16;
+        if (nowMs && (nowMs - lastSeekMs) < minInterval) return;
+        var minDelta = (isTouchDevice || vw < 768) ? 0.025 : 1 / 60;
+        if (Math.abs(video.currentTime - curTime) > minDelta) {
+          lastSeekMs = nowMs || performance.now();
           try {
             video.currentTime = clamp(curTime, 0, Math.max(0, clipDuration - 1 / 48));
           } catch (e) { /* ignore transient seek errors */ }
@@ -2011,11 +2312,11 @@
         lastY = y;
         lastT = now;
 
-        // Scrub phase q (0..1)
+        // Scrub phase q (0..1) — lighter damping on mobile touch devices
         var q = clamp(y / (A * vh), 0, 1);
         targetTime = q * Math.max(0, clipDuration - 1 / 48);
-        curTime += (targetTime - curTime) * 0.2;
-        trySeek();
+        curTime += (targetTime - curTime) * (isTouchDevice || vw < 768 ? 0.28 : 0.2);
+        trySeek(now);
 
         root.style.setProperty('--ph', q >= 0.94 ? '1' : '0');
         root.style.setProperty('--hero-fade', clamp((y / (vh * 0.55)), 0, 1).toFixed(3));
@@ -2053,6 +2354,10 @@
       layout();
 
       window.addEventListener('resize', function () {
+        // Ignore vertical-only URL-bar resize jumps on mobile touch devices
+        var newWidth = window.innerWidth;
+        if (Math.abs(newWidth - lastLayoutWidth) < 2 && (isTouchDevice || newWidth < 768)) return;
+        lastLayoutWidth = newWidth;
         assignClipSource();
         layout();
       }, { passive: true });
@@ -2345,22 +2650,19 @@
               '</div>' +
               '<ul class="tyre-highlights">' + notesHtml + '</ul>' +
               '<div class="tyre-actions">' +
-                '<button type="button" class="tyre-book-btn" data-book-tyre="' + escapeHtml(item.brand + ' ' + item.model + ' — ' + item.name + ' (' + item.size + ')') + '">Book Fitting</button>' +
-                '<a href="tel:+919817777561" class="tyre-call-link">Stock</a>' +
+                '<button type="button" class="tyre-book-btn" data-tyre-idx="' + idx + '">Enquire / Check Stock</button>' +
+                '<a href="tel:+919817777561" class="tyre-call-link">Call</a>' +
               '</div>' +
             '</article>'
           );
         }).join('');
 
-        Array.prototype.forEach.call(resultsGrid.querySelectorAll('[data-book-tyre]'), function (btn) {
+        Array.prototype.forEach.call(resultsGrid.querySelectorAll('[data-tyre-idx]'), function (btn) {
           btn.addEventListener('click', function () {
-            var label = btn.getAttribute('data-book-tyre');
-            var carInput = document.getElementById('bCar');
-            var serviceSel = document.getElementById('bService');
-            if (carInput) carInput.value = label;
-            if (serviceSel) serviceSel.value = 'MRF Tyre Replacement';
-            setDrawer(false);
-            setModal(true);
+            var i = parseInt(btn.getAttribute('data-tyre-idx'), 10);
+            if (!isNaN(i) && list[i]) {
+              openTyreModal(list[i], meta.label);
+            }
           });
         });
       }
